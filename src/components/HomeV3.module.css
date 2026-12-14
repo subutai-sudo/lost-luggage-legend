@@ -95,7 +95,7 @@
 .heroScrim {
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: 1;
   background:
     linear-gradient(96deg, rgba(8, 12, 16, 0.8) 0%, rgba(8, 12, 16, 0.46) 32%, rgba(8, 12, 16, 0.14) 60%, rgba(8, 12, 16, 0.05) 100%),
     linear-gradient(180deg, rgba(8, 12, 16, 0.55) 0%, rgba(8, 12, 16, 0.12) 34%, rgba(8, 12, 16, 0.52) 74%, rgba(8, 12, 16, 0.94) 100%),
@@ -110,7 +110,7 @@
 .heroGrain {
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: 1;
   opacity: 0.07;
   pointer-events: none;
   background-image: radial-gradient(rgba(255, 255, 255, 0.9) 0.5px, transparent 0.5px);
