@@ -104,6 +104,7 @@
 
 .hero .h1,
 .hero .sub { color: #fdfaf4; }
+.hero .sub { text-shadow: 0 1px 16px rgba(6, 10, 14, 0.6); }
 .hero .h1 em { color: #ffd9b8; }
 
 .heroGrain {
@@ -904,10 +905,13 @@
   .hero { min-height: 92svh; }
   /* On a phone the headline sits over the middle of the photograph, where the
      sky is brightest: flatten the left-edge gradient into a vertical scrim. */
+  /* Bright skies (Sydney in December) defeat a cream headline: on a phone the
+     photo is dimmed harder where the type sits, then opens up again over the
+     pass so the destination still reads. */
   .heroScrim {
     background:
-      linear-gradient(180deg, rgba(8, 12, 16, 0.5) 0%, rgba(8, 12, 16, 0.72) 44%, rgba(8, 12, 16, 0.92) 100%),
-      radial-gradient(120% 80% at 84% 16%, rgba(224, 102, 43, 0.2), transparent 62%);
+      linear-gradient(180deg, rgba(6, 10, 14, 0.82) 0%, rgba(6, 10, 14, 0.68) 26%, rgba(6, 10, 14, 0.52) 48%, rgba(6, 10, 14, 0.8) 74%, rgba(6, 10, 14, 0.95) 100%),
+      radial-gradient(120% 80% at 84% 16%, rgba(224, 102, 43, 0.18), transparent 62%);
   }
   .heroInner { width: calc(100% - 2rem); padding-top: 1.25rem; }
   .h1 { font-size: clamp(2.55rem, 11vw, 3.5rem); }
