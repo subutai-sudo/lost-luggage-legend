@@ -611,7 +611,8 @@
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 18px;
-  overflow: hidden;
+  /* No clipping here: .cardMedia clips its own image, and overflow:hidden on the
+     card cut the 5px-offset focus rings of the title links at the card edge. */
   box-shadow: var(--shadow-sm);
   transition: transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 240ms ease, border-color 240ms ease;
 }
@@ -677,6 +678,7 @@
 .cardTitle a { color: var(--ink); text-decoration: none; }
 .cardTitle a:hover { color: var(--sun-deep); }
 .cardTitle a:focus-visible,
+.cardMedia:focus-visible,
 .readMore:focus-visible,
 .indexLinks a:focus-visible,
 .footerNav a:focus-visible {
