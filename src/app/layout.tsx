@@ -54,7 +54,10 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth">
+    // The theme boot script sets class/data-theme before hydration (that is the
+    // whole point of it — no flash of the wrong theme), so React must not treat
+    // the difference on <html> as an error.
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         {/* Resolve the theme before first paint so a dark-mode visitor never
             sees a white flash. Keep in step with ThemeProvider. */}
