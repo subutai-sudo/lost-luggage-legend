@@ -286,6 +286,8 @@
   color: #6b5540;
 }
 
+.passRow .fieldLabel { white-space: nowrap; }
+
 .fieldLabel {
   display: block;
   font: 700 0.58rem/1 'Source Sans 3', sans-serif;
@@ -330,8 +332,8 @@
   text-align: right;
   font-family: 'Playfair Display', Georgia, serif;
   font-weight: 600;
-  font-size: 1.45rem;
-  line-height: 1;
+  font-size: clamp(1.05rem, 1.35vw, 1.35rem);
+  line-height: 1.1;
   white-space: nowrap;
 }
 
