@@ -122,12 +122,13 @@
 .flightPath {
   position: absolute;
   z-index: 1;
-  top: clamp(84px, 12vh, 140px);
-  right: clamp(1rem, 6vw, 5rem);
-  width: clamp(132px, 20vw, 340px);
-  color: rgba(253, 250, 244, 0.62);
-  opacity: 0.55;
+  top: clamp(78px, 11vh, 128px);
+  right: clamp(0.75rem, 3.5vw, 3rem);
+  width: clamp(180px, 26vw, 420px);
+  color: rgba(253, 250, 244, 0.72);
+  opacity: 0.8;
   pointer-events: none;
+  filter: drop-shadow(0 1px 6px rgba(8, 12, 16, 0.45));
 }
 
 .navigation { position: relative; z-index: 3; }
