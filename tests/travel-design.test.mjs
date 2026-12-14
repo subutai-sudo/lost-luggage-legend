@@ -87,7 +87,7 @@ test('aviation home retains twelve native month buttons, six guide/save pairs, s
 
 test('scoped theme and native-control contracts include dark forms, focus and reduced motion', () => {
   const theme = read('src/components/TravelTheme.module.css')
-  const home = read('src/components/GoldilocksHome.module.css')
+  const home = read('src/components/HomeV3.module.css')
   assert.match(theme, /:global\(\.dark\) \.root/)
   assert.match(theme, /color-scheme: dark/)
   assert.match(theme, /height: 44px/)

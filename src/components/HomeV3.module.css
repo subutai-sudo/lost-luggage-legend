@@ -79,15 +79,17 @@
   height: 1px;
   background: rgba(253, 250, 244, 0.22);
 }
+/* A single settle on arrival, then stillness. Perpetual ken-burns keeps the
+   compositor busy on phones, makes the element never "stable" for automation,
+   and is the oldest travel-site tell there is. */
 .heroImage {
   object-fit: cover;
   object-position: center;
-  transform: scale(1.03);
-  animation: drift 28s ease-in-out infinite alternate;
+  animation: heroSettle 1100ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
 }
-@keyframes drift {
-  from { transform: scale(1.03) translate3d(0, 0, 0); }
-  to { transform: scale(1.11) translate3d(-1.1%, -1.5%, 0); }
+@keyframes heroSettle {
+  from { transform: scale(1.045); opacity: 0.65; }
+  to { transform: scale(1); opacity: 1; }
 }
 
 .heroScrim {
@@ -112,6 +114,20 @@
   pointer-events: none;
   background-image: radial-gradient(rgba(255, 255, 255, 0.9) 0.5px, transparent 0.5px);
   background-size: 3px 3px;
+}
+
+/* A faint great-circle route across the photograph — the aviation motif the
+   travel edition is required to carry, doing decorative work rather than
+   competing with the ticket. */
+.flightPath {
+  position: absolute;
+  z-index: 1;
+  top: clamp(84px, 12vh, 140px);
+  right: clamp(1rem, 6vw, 5rem);
+  width: clamp(132px, 20vw, 340px);
+  color: rgba(253, 250, 244, 0.62);
+  opacity: 0.55;
+  pointer-events: none;
 }
 
 .navigation { position: relative; z-index: 3; }
@@ -194,6 +210,11 @@
 .jump:hover { transform: translateY(-2px); background: #ffffff; }
 .jump span { transition: transform 180ms ease; }
 .jump:hover span { transform: translateY(3px); }
+.jump:focus-visible {
+  outline: 3px solid #fdfaf4;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 9px rgba(8, 12, 16, 0.92);
+}
 
 /* boarding pass */
 
@@ -395,6 +416,21 @@
   padding: clamp(2.4rem, 5vw, 3.6rem) 0 clamp(2rem, 4vw, 3rem);
 }
 
+/* Band wrapper: the hook the layout tests measure and the paper ground the
+   calendar sits on. The inner <section> is the named landmark. */
+.calendarBand {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+/* Seasonal provenance inside a card keeps its editorial floor. */
+.card :global([data-seasonal-note]),
+.card :global([data-seasonal-pending]) {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
 .railInner { width: min(1240px, calc(100% - 3rem)); margin: 0 auto; }
 
 .railHead {
@@ -443,7 +479,7 @@
   transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .month:hover { transform: translateY(-3px); }
-.month:focus-visible { outline: 2px solid var(--sun); outline-offset: 4px; }
+.month:focus-visible { outline: 3px solid var(--sun); outline-offset: 4px; border-radius: 12px; }
 
 .monthPhoto {
   position: relative;
@@ -506,7 +542,10 @@
   appearance: none;
   border: 0;
   background: none;
-  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.35rem 0.1rem;
   font: 600 0.8rem/1.4 'Source Sans 3', sans-serif;
   color: var(--ink);
   cursor: pointer;
@@ -632,6 +671,14 @@
 }
 .cardTitle a { color: var(--ink); text-decoration: none; }
 .cardTitle a:hover { color: var(--sun-deep); }
+.cardTitle a:focus-visible,
+.readMore:focus-visible,
+.indexLinks a:focus-visible,
+.footerNav a:focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 5px;
+  border-radius: 4px;
+}
 
 .why { font: 400 0.92rem/1.6 'Source Sans 3', sans-serif; color: var(--muted); margin: 0; }
 .why :global(p) { margin: 0; }
@@ -819,12 +866,15 @@
   border: 1px solid var(--line);
   background: transparent;
   color: var(--ink);
-  width: 34px;
-  height: 34px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
-  font-size: 1.1rem;
+  font-size: 1.15rem;
   line-height: 1;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 .close:hover { border-color: var(--sun); color: var(--sun-deep); }
 .dialogTitle {
@@ -874,16 +924,11 @@
   .passMonth { font-size: 1.2rem; }
   .passNote { font-size: 0.9rem; margin-top: 0.8rem; }
   .months {
-    display: flex;
-    gap: 0.65rem;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    padding: 0 1rem 0.75rem;
-    margin: 0 -1rem;
-    scrollbar-width: none;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.6rem 0.55rem;
   }
-  .months::-webkit-scrollbar { display: none; }
-  .month { flex: 0 0 84px; scroll-snap-align: start; }
+  .month { min-width: 44px; }
+  .monthPlace { font-size: 0.7rem; }
   .railInner, .resultsWrap, .footerInner { width: calc(100% - 2rem); }
   .results { grid-template-columns: minmax(0, 1fr); }
   .resultsHeading { align-items: start; }

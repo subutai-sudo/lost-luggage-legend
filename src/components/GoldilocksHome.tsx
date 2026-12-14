@@ -97,7 +97,7 @@ export function GoldilocksHome({ guides, initialMonth, year, seasonalCatalog }: 
                   key={featured.id}
                   className={styles.heroImage}
                   data-hero-image
-                  src={discoveryImage(featured.image, 2000)}
+                  src={discoveryImage(featured.image, 1600)}
                   alt={`${featured.title} — destination photograph`}
                   fill
                   sizes="100vw"
@@ -108,6 +108,10 @@ export function GoldilocksHome({ guides, initialMonth, year, seasonalCatalog }: 
               <span className={styles.heroScrim} aria-hidden="true" />
               <span className={styles.heroGrain} aria-hidden="true" />
               <span className={styles.heroSill} data-window-sill aria-hidden="true" />
+            </div>
+
+            <div className={styles.flightPath} aria-hidden="true">
+              <AviationMark variant="flight-path" />
             </div>
 
             <div className={styles.heroInner}>
@@ -148,7 +152,7 @@ export function GoldilocksHome({ guides, initialMonth, year, seasonalCatalog }: 
                       <Link prefetch={false} className={styles.passTo} href={`/guides/${featured.slug}?month=${month}`} data-feature-link>
                         <strong data-feature-title>{featured.title}</strong>
                         <small>{featured.subtitle}</small>
-                        <span className={styles.passArrow}>Open the guide ↗</span>
+                        <span className={styles.passArrow}>Explore the guide ↗</span>
                       </Link>
                     </div>
                     <div className={styles.passField}>
@@ -170,17 +174,18 @@ export function GoldilocksHome({ guides, initialMonth, year, seasonalCatalog }: 
                 <div className={styles.stub} data-ticket-tearoff>
                   <span className={styles.stubLabel}>Gate</span>
                   <span className={styles.stubNum} aria-hidden="true">{String(month).padStart(2, '0')}</span>
-                  <span className={styles.stubNote}>Not a<br />booking</span>
+                  <span className={styles.stubNote}>Not a booking</span>
                 </div>
                 <div className={styles.passFoot}>
-                  <span>Editorial inspiration</span>
+                  <span>Editorial travel inspiration</span>
                   <span>Confirm routes and costs before you travel</span>
                 </div>
               </div>
             </div>
           </section>
 
-          <div className={styles.rail} data-calendar-band>
+          <div className={styles.calendarBand} data-calendar-band>
+            <section className={styles.rail} aria-labelledby="month-picker">
             <div className={styles.railInner}>
               <div className={styles.railHead}>
                 <h2 id="month-picker" tabIndex={-1} className={styles.railTitle}>When could you go?</h2>
@@ -195,7 +200,7 @@ export function GoldilocksHome({ guides, initialMonth, year, seasonalCatalog }: 
                     className={`${styles.month} ${month === index + 1 ? styles.monthActive : ''}`.trim()}
                     data-month={index + 1}
                     data-preview-id={guide.id}
-                    aria-label={`${MONTH_NAMES[index]} — ${guide.title}`}
+                    aria-label={MONTH_NAMES[index]}
                     aria-description={`Preview destination: ${guide.title}`}
                     aria-pressed={month === index + 1}
                     aria-controls="seasonal-results"
@@ -224,6 +229,7 @@ export function GoldilocksHome({ guides, initialMonth, year, seasonalCatalog }: 
                 </p>
               </noscript>
             </div>
+            </section>
           </div>
 
           <section className={styles.below} id="seasonal-results" aria-labelledby="results-title">
@@ -246,7 +252,7 @@ export function GoldilocksHome({ guides, initialMonth, year, seasonalCatalog }: 
                   <article className={styles.card} key={guide.id} data-id={guide.id}>
                     <Link prefetch={false} className={styles.cardMedia} href={`/guides/${guide.slug}?month=${month}`} aria-label={`Explore ${guide.title} guide`}>
                       <span className={styles.gate} aria-hidden="true">Gate {String(index + 1).padStart(2, '0')}</span>
-                      <Image src={discoveryImage(guide.image, 800)} alt={`${guide.title} — destination photograph`}
+                      <Image src={discoveryImage(guide.image, 640)} alt={`${guide.title} — destination photograph`}
                         fill sizes="(max-width: 720px) 92vw, (max-width: 1080px) 46vw, 30vw" />
                     </Link>
                     <div className={styles.cardBody}>
