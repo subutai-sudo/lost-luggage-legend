@@ -22,6 +22,12 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title, description, images: ['https://images.unsplash.com/photo-1754151630904-da4334bddfbf?w=1200&q=80&auto=format&fit=crop'] },
 }
 
+// The homepage's month is derived from `new Date()`, so it must not be frozen
+// at build time: a statically prerendered page would keep serving the month of
+// the last deploy to crawlers and to visitors without JavaScript. Revalidate
+// hourly so the served month rolls over with the calendar.
+export const revalidate = 3600
+
 export default function Home() {
   const now = new Date()
   const guides = DESTINATION_GUIDES.map(guide => ({
