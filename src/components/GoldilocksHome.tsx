@@ -159,7 +159,7 @@ export function GoldilocksHome({ guides, initialMonth, year, seasonalCatalog }: 
 
                   <p className={styles.passNote}>{MONTH_LINES[month - 1]}</p>
 
-                  <div className={styles.passMeta}>
+                  <div className={styles.passMeta} aria-hidden="true">
                     <span>Gate {String(month).padStart(2, '0')}</span>
                     <span>Seat window</span>
                     <span>Passenger you</span>
@@ -195,7 +195,7 @@ export function GoldilocksHome({ guides, initialMonth, year, seasonalCatalog }: 
                     className={`${styles.month} ${month === index + 1 ? styles.monthActive : ''}`.trim()}
                     data-month={index + 1}
                     data-preview-id={guide.id}
-                    aria-label={MONTH_NAMES[index]}
+                    aria-label={`${MONTH_NAMES[index]} — ${guide.title}`}
                     aria-description={`Preview destination: ${guide.title}`}
                     aria-pressed={month === index + 1}
                     aria-controls="seasonal-results"

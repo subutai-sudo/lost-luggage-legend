@@ -7,8 +7,8 @@
   --muted: #5c666e;
   --line: #e5ded2;
   --sun: #e0662b;
-  --sun-deep: #c7521f;
-  --brass: #b8894a;
+  --sun-deep: #b14a1c;
+  --brass: #8a6432;
   --sea: #17414f;
   --shadow-sm: 0 1px 2px rgba(16, 20, 24, 0.06), 0 8px 24px -16px rgba(16, 20, 24, 0.35);
   --shadow-lg: 0 30px 60px -30px rgba(16, 20, 24, 0.55), 0 2px 8px rgba(16, 20, 24, 0.08);
@@ -237,6 +237,11 @@
 }
 
 .passField { min-width: 0; }
+
+.fieldValue {
+  font: 600 0.95rem/1.25 'Source Sans 3', sans-serif;
+  color: #12171c;
+}
 .passFieldWide { min-width: 0; }
 
 .passNote {
@@ -256,7 +261,7 @@
   font: 600 0.58rem/1.2 'Source Sans 3', sans-serif;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #8a7c6a;
+  color: #6b5540;
 }
 
 .fieldLabel {
@@ -264,7 +269,7 @@
   font: 700 0.58rem/1 'Source Sans 3', sans-serif;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #8a7c6a;
+  color: #6b5540;
   margin-bottom: 0.32rem;
 }
 
@@ -353,7 +358,7 @@
   font: 700 0.54rem/1 'Source Sans 3', sans-serif;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #8a7c6a;
+  color: #6b5540;
 }
 .stubNum {
   font-family: 'Playfair Display', Georgia, serif;
@@ -483,7 +488,7 @@
 }
 
 .monthActive .monthPhoto { box-shadow: 0 0 0 2px var(--sun), var(--shadow-sm); }
-.monthActive .monthNum { color: var(--sun); }
+.monthActive .monthNum { color: var(--sun-deep); }
 .monthActive .monthName { color: var(--sun-deep); }
 
 .railFoot {
@@ -684,18 +689,45 @@
 /* ── newsletter ───────────────────────────────────────── */
 
 .newsletter {
-  margin: clamp(3rem, 6vw, 4.5rem) 0 0;
-  padding: clamp(2rem, 4vw, 3rem);
+  margin: clamp(2.2rem, 4.5vw, 3.2rem) 0 0;
+  padding: clamp(2rem, 3.6vw, 2.9rem);
   border-radius: 24px;
   background:
-    radial-gradient(120% 140% at 100% 0%, rgba(224, 102, 43, 0.34), transparent 55%),
-    var(--sea);
+    radial-gradient(70% 90% at 100% -10%, rgba(224, 102, 43, 0.16), transparent 62%),
+    linear-gradient(158deg, #0e2932 0%, #123a46 58%, #17414f 100%);
   color: #fdfaf4;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(280px, 420px);
   gap: clamp(1.5rem, 4vw, 3rem);
   align-items: center;
 }
+
+/* The signup form is shared with other pages; reskin it only inside this band. */
+.newsletter :global(.input-editorial) {
+  background: rgba(253, 250, 244, 0.1) !important;
+  border: 1px solid rgba(253, 250, 244, 0.32) !important;
+  border-radius: 999px !important;
+  color: #fdfaf4 !important;
+  min-height: 48px;
+  padding: 0.8rem 1.15rem !important;
+  width: 100%;
+}
+.newsletter :global(.input-editorial)::placeholder { color: rgba(253, 250, 244, 0.58) !important; }
+.newsletter :global(.input-editorial):focus {
+  outline: 2px solid rgba(253, 250, 244, 0.7);
+  outline-offset: 2px;
+}
+.newsletter :global(.btn-primary) {
+  background: #e0662b !important;
+  border: 1px solid #e0662b !important;
+  color: #fff8f2 !important;
+  border-radius: 999px !important;
+  min-height: 48px;
+  padding: 0 1.4rem !important;
+  font-weight: 600;
+}
+.newsletter :global(.btn-primary):hover:not(:disabled) { background: #c7521f !important; }
+.newsletter :global(.btn-primary):disabled { opacity: 0.55; }
 .newsletterEyebrow {
   margin: 0 0 0.5rem;
   font: 700 0.64rem/1 'Source Sans 3', sans-serif;
