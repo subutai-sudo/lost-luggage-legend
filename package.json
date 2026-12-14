@@ -6,7 +6,7 @@
     "dev": "node scripts/next.mjs dev",
     "build": "node scripts/next.mjs build",
     "start": "node scripts/next.mjs start",
-    "lint": "next lint",
+    "lint": "eslint --config node_modules/eslint-config-next/dist/core-web-vitals.js .",
     "test:seo": "node --test tests/seo.integration.test.mjs",
     "typecheck": "tsc --noEmit",
     "test:dates": "node --test tests/bookingDates.test.mjs",
