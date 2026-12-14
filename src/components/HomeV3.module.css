@@ -151,7 +151,7 @@
   margin: 0 auto;
   padding: clamp(2.5rem, 6vh, 4.5rem) 0 clamp(2rem, 5vh, 3.25rem);
   display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(300px, 410px);
+  grid-template-columns: minmax(0, 1.1fr) minmax(300px, 460px);
   gap: clamp(2rem, 5vw, 4rem);
   align-items: end;
 }
@@ -267,7 +267,8 @@
 .passFieldWide { min-width: 0; }
 
 .passNote {
-  margin: 0.95rem 0 0;
+  margin: 0.9rem 0 0;
+  padding-top: 0.1rem;
   font-family: 'Playfair Display', Georgia, serif;
   font-style: italic;
   font-size: 0.94rem;
@@ -279,7 +280,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.25rem 0.9rem;
-  margin-top: 0.6rem;
+  margin-top: 0.75rem;
   font: 600 0.58rem/1.2 'Source Sans 3', sans-serif;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -338,8 +339,8 @@
 }
 
 .barcode {
-  height: 28px;
-  margin-top: 0.95rem;
+  height: 26px;
+  margin-top: 0.85rem;
   border-radius: 2px;
   background-repeat: repeat-x;
   background-size: 54px 28px;
