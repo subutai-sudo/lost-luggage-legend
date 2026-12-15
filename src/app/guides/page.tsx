@@ -6,6 +6,8 @@ import { GuideShell } from '@/components/guides/GuideShell'
 import { TripContextLink } from '@/components/TripContextLink'
 import { getGoldilockMonthsLabel } from '@/lib/seasonalHelpers'
 import { pageMetadata } from '@/lib/site'
+import { JsonLd } from '@/components/JsonLd'
+import { breadcrumbNode, itemListNode, webPageNode } from '@/lib/structuredData'
 import styles from './GuideIndex.module.css'
 
 export const metadata = pageMetadata({
@@ -29,6 +31,24 @@ export default function GuidesPage() {
 
   return (
     <GuideShell>
+      {/* The index is a real list of the pages it links to; saying so lets a
+          crawler see the whole inventory from one URL instead of only the links. */}
+      <JsonLd
+        data={[
+          breadcrumbNode([{ name: 'Home', path: '/' }, { name: 'Guides', path: '/guides' }]),
+          webPageNode({
+            path: '/guides',
+            name: 'All destination guides',
+            description: `${sorted.length} destination guides with seasonal inspiration and practical planning notes.`,
+            crumbs: [{ name: 'Home', path: '/' }, { name: 'Guides', path: '/guides' }],
+          }),
+          itemListNode({
+            path: '/guides',
+            name: 'Destination guides',
+            items: sorted.map((guide) => ({ name: guide.title, path: `/guides/${guide.slug}` })),
+          }),
+        ]}
+      />
       <header className={styles.hero} data-guide-hero>
         <Image src={hero.heroImage} alt={`${hero.title} — destination photograph`} fill priority
           sizes="100vw" className={styles.heroImage} data-guide-hero-image />

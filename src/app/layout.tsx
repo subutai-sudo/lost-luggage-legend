@@ -4,6 +4,8 @@ import { ThemeProvider } from '@/components/ThemeProvider'
 import { themeBootScript } from '@/components/themeBoot'
 import { CurrencyProvider } from '@/components/CurrencyProvider'
 import UmamiAnalytics from '@/components/UmamiAnalytics'
+import { JsonLd } from '@/components/JsonLd'
+import { organizationNode, websiteNode } from '@/lib/structuredData'
 import { SITE_ORIGIN, siteUrl } from '@/lib/site'
 
 export const metadata: Metadata = {
@@ -63,6 +65,9 @@ export default function RootLayout({
             sees a white flash. Keep in step with ThemeProvider. */}
         <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
         <UmamiAnalytics />
+        {/* Site identity for every route: names the publisher once, so the
+            per-page WebPage nodes can reference it by @id instead of repeating it. */}
+        <JsonLd data={[organizationNode(), websiteNode()]} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,700;1,8..60,300&display=swap" rel="stylesheet" />

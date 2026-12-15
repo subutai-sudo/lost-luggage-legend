@@ -12,6 +12,8 @@ import { getPracticalGuideNotes } from '@/data/practicalGuideNotes'
 import { getGoldilockMonthsLabel } from '@/lib/seasonalHelpers'
 import styles from './GuideArticle.module.css'
 import { siteUrl } from '@/lib/site'
+import { JsonLd } from '@/components/JsonLd'
+import { breadcrumbNode, guideCrumbs, webPageNode } from '@/lib/structuredData'
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -73,6 +75,18 @@ export default async function GuidePage({ params }: Props) {
 
   return (
     <GuideShell destinationSlug={guide.slug}>
+      <JsonLd
+        data={[
+          breadcrumbNode(guideCrumbs(guide.title, guide.slug)),
+          webPageNode({
+            path: `/guides/${guide.slug}`,
+            name: `${guide.title} travel guide`,
+            description: guide.excerpt,
+            image: guide.heroImage,
+            crumbs: guideCrumbs(guide.title, guide.slug),
+          }),
+        ]}
+      />
       <header className={styles.hero} data-guide-hero>
         <Image
           src={guide.heroImage}

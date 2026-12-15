@@ -10,6 +10,8 @@ import { getGolfGuide, getGolfGuides } from '@/lib/golfGuides'
 import { GolfCourseMedia } from '@/components/GolfCourseMedia'
 import { GOLF_OPERATIONAL_NOTICES } from '@/data/golfOperationalNotices'
 import { getGolfMediaForCourse } from '@/lib/golfMedia'
+import { JsonLd } from '@/components/JsonLd'
+import { breadcrumbNode, golfCrumbs, webPageNode } from '@/lib/structuredData'
 import { pageMetadata } from '@/lib/site'
 import { getGolfCourseCharacter } from '@/lib/golfPreviewCopy'
 import styles from '@/components/GolfGuide.module.css'
@@ -65,6 +67,17 @@ export default async function GolfGuidePage({ params }: Props) {
 
   return (
     <div className={styles.root} data-golf-guide={course.id} data-design-edition="golf">
+      <JsonLd
+        data={[
+          breadcrumbNode(golfCrumbs(course.name, course.id)),
+          webPageNode({
+            path: `/golf/${course.id}`,
+            name: `${course.name} course guide`,
+            description: `When to play ${course.name} in ${course.city}, ${course.country}: access, playing notes and month-by-month advice.`,
+            crumbs: golfCrumbs(course.name, course.id),
+          }),
+        ]}
+      />
       <a className={styles.skip} href="#golf-guide-main">Skip to course guide</a>
       <div className={styles.navigation}>
         <Navbar appearance="cinematic" brandAppearance="cinematic" />
